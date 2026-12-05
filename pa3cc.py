@@ -92,8 +92,44 @@ def calcular_passos(origem, destino):
                 fila.append((vizinho, passos + 1))
     return "SEMCAMINHO"
 
+def achar_rota(origem, destino): # vou fazer pras 2
+    fila = [(0, origem, [origem])]
+    visitados = []
+
+    while len(fila) > 0:
+        menor = 0
+        for i in range(len(fila)):
+            if fila[i][0] < fila[menor][0]:
+                menor = i
+
+        tempo_atual, atual, rota_atual = fila.pop(menor)
+
+        if atual in visitados:
+            continue
+        visitados.append(atual)
+
+        if atual == destino:
+            return tempo_atual, rota_atual
+
+        for vizinho, tempo_trecho in pegar_vizinhos(atual):
+            if vizinho not in visitados:
+                novo_tempo = tempo_atual + tempo_trecho
+                nova_rota = rota_atual + [vizinho]
+                fila.append((novo_tempo, vizinho, nova_rota))
+
+    return None, None
+
 def calcular_tempo(origem, destino):
-    pass
+    if origem not in pontos or destino not in pontos:
+        return "NAOEXISTE"
+    if origem == destino:
+        return "0"
+
+    tempo, rota = achar_rota(origem, destino)
+    if tempo == None:
+        return "SEMCAMINHO"
+    return str(tempo)
+
 def calcular_rota(origem, destino):
     pass
 def buscar_ubs_proxima(origem):
@@ -187,7 +223,7 @@ for linha in arquivo:
     elif comando == "PASSOS":
         calcular_passos(partes[1], partes[2])
     elif comando == "TEMPO":
-        calcular_tempo(partes[1], partes[2])
+        print(calcular_tempo(partes[1], partes[2]))
     elif comando == "ROTA":
         calcular_rota(partes[1], partes[2])
     elif comando == "UBSPROX":
