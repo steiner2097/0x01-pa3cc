@@ -127,7 +127,7 @@ def listar_isolados():
         j = i - 1
 
         while j >= 0 and isolados [j] > chave:
-            isolados[j + 1] isolados[j]
+            isolados[j + 1] = isolados[j]
             j -= 1
 
         isolados[j + 1] = chave
@@ -161,7 +161,7 @@ for linha in arquivo:
     elif comando == "ROTA":
         calcular_rota(partes[1], partes[2])
     elif comando == "UBSPROX":
-        buscar_ubs_proxima(partes[1])
+        print(buscar_ubs_proxima(partes[1]))
     elif comando == "ISOLADOS":
         listar_isolados()
 
