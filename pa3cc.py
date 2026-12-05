@@ -60,8 +60,38 @@ def liberar_trecho(a, b):
             return "OK"
     return "NAOEXISTE"
 
+def pegar_vizinhos(ponto):
+    vizinhos = []
+    for trecho in trechos:
+        if trecho.alagado:
+            continue 
+        if trecho.origem == ponto:
+            vizinhos.append((trecho.destino, trecho.tempo))
+        elif trecho.destino == ponto:
+            vizinhos.append((trecho.origem, trecho.tempo))
+    return vizinhos
+
 def calcular_passos(origem, destino):
-    pass
+    if origem not in pontos or destino not in pontos:
+        return "NAOEXISTE''"
+    if origem == destino:
+        return "0"
+
+    fila = [(origem, 0)]
+    visitados = [origem]
+
+    while len(fila) > 0:
+        atual, passos = fila.pop(0)
+
+        if atual == destino:
+            return str(passos)
+
+        for vizinho, tempo_trecho in pegar_vizinhos(atual):
+            if vizinho not in visitados:
+                visitados.append(vizinho)
+                fila.append((vizinho, passos + 1))
+    return "SEMCAMINHO"
+
 def calcular_tempo(origem, destino):
     pass
 def calcular_rota(origem, destino):
