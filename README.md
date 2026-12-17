@@ -4,4 +4,4 @@ Comando das medições: uv run --with psutil python medicoes/medir.py (precisa d
 
 Ele mediu o pico de memória (peak_wset) com o psutil (está fora do código) durante ou o término do código ou quando estoura o tempo limite (na final e na alternativa)
 
-O código não foi reaproveitado dos projetos anteriores.
+O código não foi reaproveitado dos projetos anteriores. Houve uso de IA para identificação de erros e aprendizado.
