@@ -1,3 +1,3 @@
-
-python alternativa/pa3cc1.py
-python final/pa3cc2.py
+-
+python alternativa/pa3cc1.py {arquivo}
+python final/pa3cc2.py {arquivo}
